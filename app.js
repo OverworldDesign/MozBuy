@@ -1,7 +1,13 @@
 
+
+const htmlRef = document.documentElement;
+
+//Block initial animetions
+htmlRef.classList.add("blockAnimations");
+
+
 //#region pageTheme
 const themeBtn = document.getElementById("toggle-theme");
-const htmlRef = document.documentElement;
 let savedTheme = localStorage.getItem("savedTheme") || "dark";
 
 //Page theme
@@ -20,8 +26,7 @@ function updatePageTheme(newTheme){
 }
 //#endregion
 
-
-htmlRef.classList.add("blockAnimations");
+//Reenable animations
 window.addEventListener("load", () => {
     requestAnimationFrame(() => {
         htmlRef.classList.remove("blockAnimations");
