@@ -1,24 +1,41 @@
-
-
 const htmlRef = document.documentElement;
 
 //Block initial animetions
 htmlRef.classList.add("blockAnimations");
 
+//#region 
+async function loadNavBar() {
+    const navbarPlaceholder = document.getElementById('navbardesign');
+    try{
+        const response = await fetch('navbar.txt');
+        const navbardesign = await response.text();
+
+        navbarPlaceholder.innerHTML = navbardesign;
+    }
+    catch(error) {
+        console.error('could not load navbar');
+        console.error(error);
+        navbarPlaceholder.innerHTML = 'could not load navbar';
+    }
+}
+loadNavBar();
+//#endregion
 
 //#region pageTheme
-const themeBtn = document.getElementById("toggle-theme");
+const themeBtn = document.getElementById("toggle-theme") || null;
 let savedTheme = localStorage.getItem("savedTheme") || "dark";
 
 //Page theme
 updatePageTheme(savedTheme); //update theme on start
-themeBtn.addEventListener("click", () => {
-    let newTheme = "light";
-    if (savedTheme !== "dark") newTheme = "dark"
+if(themeBtn){
+    themeBtn.addEventListener("click", () => {
+        let newTheme = "light";
+        if (savedTheme !== "dark") newTheme = "dark"
 
-    localStorage.setItem("savedTheme", newTheme);
-    updatePageTheme(newTheme);
-});
+        localStorage.setItem("savedTheme", newTheme);
+        updatePageTheme(newTheme);
+    });
+}
 
 function updatePageTheme(newTheme){
     savedTheme = newTheme;
