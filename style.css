@@ -201,21 +201,44 @@ body{
     flex-shrink: 0;
 }
 
-@media (max-width: 480px){
+
+@media (max-width: 260px){
+    .showOrders{
+        margin-left: auto;
+    }
+    #navBar{
+        flex-wrap: wrap;
+    }
+    #navBar >*:not(.searchBar){
+        zoom: 0.85;
+    }
+    .searchBar {
+        order: 6;
+        flex-basis: 100%;
+        margin-top: 0.25em;
+        zoom: 0.7;
+    }
+}
+@media (width < 210px), (260px < width < 400px){
     #homeLink{
         display: none;
     }
-    
-    .profileLink> :first-child {
-        display: none;
-    }
-
+}
+@media (max-width: 400px){
     .searchBar {
         top: auto;
         margin-left: clamp(0rem, 3vw, 1rem);
     }
 
     .profileLink{
+        margin-right: 0.3em;
+    }
+}
+@media (max-width: 600px){
+    .profileLink> :first-child {
+        display: none;
+    }
+    .profileLink {
         margin-right: 0.3em;
     }
 }
