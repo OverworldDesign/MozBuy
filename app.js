@@ -1,5 +1,6 @@
 const htmlRef = document.documentElement;
 
+
 //Block initial animetions
 htmlRef.classList.add("blockAnimations");
 
@@ -42,6 +43,23 @@ function updatePageTheme(newTheme){
     htmlRef.setAttribute("data-theme", newTheme);
 }
 //#endregion
+
+//#region NormalCode
+
+//#region horizontal scroll
+const sliders = document.querySelectorAll('.trendingNow');
+sliders.forEach((slider) => {
+    slider.addEventListener('wheel', (e) => {
+        if (slider.scrollWidth > slider.clientWidth && e.deltaY !==0){
+            e.preventDefault();
+            slider.scrollLeft += e.deltaY;
+        }
+    });
+});
+//#endregion
+
+//#endregion
+
 
 //Reenable animations
 window.addEventListener("load", () => {

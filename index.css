@@ -1,0 +1,63 @@
+
+
+.trendingNow{
+    display: flex;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    
+    scrollbar-width: none;
+    padding: 1em;
+}
+.trendingNow ul{
+    display: grid;
+    gap: 1em;
+    grid-auto-flow: column;
+    grid-auto-columns: 20em;
+    width: 100%;
+}
+
+.trendingNow li{
+    background: var(--bg);
+    border-radius: 0.4rem;
+    padding: 0.5em;
+    min-width: 0;
+
+    transition: transform 0.2s ease;
+}
+.trendingNow h1{
+    font-size: 1rem;
+}
+.trendingNow h2 {
+    font-size: 1rem;
+}
+.trendingNow h2::after {
+    content: "200mzn";
+    text-decoration: line-through;
+    font-style: italic;
+    font-size: 1rem;
+
+    margin-left: 0.5em;
+}
+.trendingNow li img{
+    background: var(--bg-page);
+    border-radius: 0.4rem;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+}
+.trendingNow li:hover{
+    transform: scale(1.04);
+}
+/* Bug fixing, create space on end*/
+.trendingNow ul::after{
+    content: "";
+    display: block;
+    width: 0px;
+    padding-right: 0.5em;
+}
+
+@media (max-width: 310px){
+    .trendingNow ul{
+        grid-auto-columns: 100%;
+    }
+}
